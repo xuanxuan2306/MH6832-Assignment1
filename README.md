@@ -204,7 +204,3 @@ xelatex -interaction=nonstopmode -halt-on-error MH6832_Report_Qiu_Xuanhua.tex
 ```
 
 An alternative is to upload the report source and `outputs` directory to Overleaf, set this source as the main document, and select XeLaTeX. LaTeX is needed only to rebuild the report, not to run the numerical experiments. Check that any rebuilt PDF is at most two pages before submission.
-
-## Reference
-
-Sutton, R. S. and Barto, A. G. (2018). *Reinforcement Learning: An Introduction*, second edition. MIT Press. Chapters 4 and 5.
