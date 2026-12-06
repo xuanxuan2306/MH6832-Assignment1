@@ -1,0 +1,4 @@
+# Versions already installed in the existing py310 environment.
+# No installation is needed in that environment.
+numpy==2.2.6
+matplotlib==3.10.9

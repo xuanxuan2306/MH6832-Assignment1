@@ -1,0 +1,46 @@
+{
+  "initial_portfolio": "A50",
+  "tie_rule": "first_menu_maximum",
+  "exploring_start_distribution": "uniform_feasible_pairs",
+  "training_episodes": 100000,
+  "checkpoints": [
+    1000,
+    5000,
+    10000,
+    50000,
+    100000
+  ],
+  "runs": [
+    {
+      "name": "ES",
+      "method": "exploring_starts",
+      "seed": 2026
+    },
+    {
+      "name": "epsilon_005",
+      "method": "epsilon_greedy",
+      "epsilon": 0.05,
+      "seed": 2027
+    },
+    {
+      "name": "epsilon_020",
+      "method": "epsilon_greedy",
+      "epsilon": 0.2,
+      "seed": 2028
+    }
+  ],
+  "test": {
+    "episodes": 10000,
+    "policies": [
+      {
+        "run": "ES",
+        "seed": 3026
+      },
+      {
+        "run": "epsilon_005",
+        "seed": 3027
+      }
+    ]
+  }
+}
+

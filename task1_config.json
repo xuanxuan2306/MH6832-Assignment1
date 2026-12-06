@@ -1,0 +1,17 @@
+{
+  "parameter_status": "Scheme B confirmed by the user for Tasks 1-3.",
+  "market": {
+    "up_returns": 0.1,
+    "down_returns": -0.1,
+    "up_probabilities": [0.42, 0.44, 0.46, 0.48, 0.50, 0.52, 0.54, 0.56, 0.58, 0.60]
+  },
+  "wealth": {"L": 80, "x0": 100, "H": 120, "step": 1},
+  "portfolios": [
+    {"name": "A50", "amounts": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]},
+    {"name": "A80", "amounts": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8]},
+    {"name": "A100", "amounts": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]}
+  ],
+  "alpha": 0.01,
+  "gamma": 0.95,
+  "tolerance": 1e-10
+}

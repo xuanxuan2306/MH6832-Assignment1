@@ -1,0 +1,3 @@
+policy,episodes,lower_exit_fraction,upper_exit_fraction,mean_exit_weeks
+Greedy after exploring starts,10000,0.1926,0.8074,182.6972
+Epsilon-greedy (epsilon=0.05),10000,0.2858,0.7142,175.5544

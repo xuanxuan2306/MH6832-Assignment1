@@ -1,0 +1,121 @@
+{
+  "config": {
+    "parameter_status": "Scheme B confirmed by the user for Tasks 1-3.",
+    "market": {
+      "up_returns": 0.1,
+      "down_returns": -0.1,
+      "up_probabilities": [
+        0.42,
+        0.44,
+        0.46,
+        0.48,
+        0.5,
+        0.52,
+        0.54,
+        0.56,
+        0.58,
+        0.6
+      ]
+    },
+    "wealth": {
+      "L": 80,
+      "x0": 100,
+      "H": 120,
+      "step": 1
+    },
+    "portfolios": [
+      {
+        "name": "A50",
+        "amounts": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "name": "A80",
+        "amounts": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "A100",
+        "amounts": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    ],
+    "alpha": 0.01,
+    "gamma": 0.95,
+    "tolerance": 1e-10
+  },
+  "sweeps": 390,
+  "final_value_x0": 12.309935993192726,
+  "greedy_portfolio_x0": "A50",
+  "greedy_amounts_x0": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "last_sweep_difference": 9.958256441677804e-11,
+  "bellman_residual": 9.388045896230324e-11,
+  "sup_norm_value_error_bound": 1.877609179246063e-09,
+  "tie_rule": "First maximum in portfolio menu order (numpy.argmax).",
+  "high_reachable_from_x0": true,
+  "portfolios": [
+    {
+      "name": "A50",
+      "budget": 50.0,
+      "mean_weekly_profit": 0.0999999999999999,
+      "variance_weekly_profit": 2.4660000000000006
+    },
+    {
+      "name": "A80",
+      "budget": 80.0,
+      "mean_weekly_profit": 0.15999999999999986,
+      "variance_weekly_profit": 6.312960000000001
+    },
+    {
+      "name": "A100",
+      "budget": 100.0,
+      "mean_weekly_profit": 0.1999999999999998,
+      "variance_weekly_profit": 9.864000000000003
+    }
+  ],
+  "versions": {
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.9"
+  }
+}

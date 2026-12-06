@@ -1,0 +1,7 @@
+{
+  "initial_portfolio": "A50",
+  "evaluation_tolerance": 1e-12,
+  "tie_tolerance": 1e-12,
+  "comparison_tolerance": 1e-8,
+  "table_wealth": [80, 100, 119]
+}

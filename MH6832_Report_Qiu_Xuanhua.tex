@@ -1,0 +1,98 @@
+% Completed report based on MH6832_Report_Template.tex.
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\definecolor{headingblue}{HTML}{174778}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={MH6832 Assignment 1: Portfolio optimization in a binomial market},
+  pdfauthor={Qiu Xuanhua},
+  pdfsubject={Reinforcement Learning for Finance}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\sectiontitle}[1]{\par\addvspace{8pt}{\large\bfseries #1}\par\nobreak}
+\newcommand{\plotresult}[2]{%
+  \par\smallskip
+  {\centering
+    \includegraphics[width=.9\linewidth,height=.16\textheight,keepaspectratio,trim=0 40bp 0 0,clip]{#1}\par}%
+  \smallskip
+  #2\par}
+\begin{document}
+\begin{center}
+  {\large\bfseries [MH6832] Reinforcement Learning for Finance}\par
+  {\Large\bfseries\color{headingblue}Assignment 1: Portfolio optimization in a binomial market}\par
+  Individual assignment report
+\end{center}
+
+\textbf{Full name}\quad Qiu Xuanhua\hfill
+\textbf{Matriculation number}\quad G2603970C
+
+\sectiontitle{Market and wealth grid}
+Ten stocks have independent weekly returns $r_i^+=0.10$ and $r_i^-=-0.10$, with distinct up probabilities $p_i=0.42+0.02(i-1)$, $i=1,\ldots,10$.
+I use $L=80$, $x_0=100$, $H=120$, $G=\{80,81,\ldots,119\}$, $\alpha=0.01$ and $\gamma=0.95$ throughout.
+The small grid makes exact enumeration of $2^{10}=1024$ market outcomes practical; $\alpha$ gives $U_\alpha(100)\approx0.632$, away from saturation.
+Portfolios A50, A80 and A100 invest 5, 8 and 10 dollars in each stock, respectively; uninvested cash earns zero interest.
+
+All three portfolios are feasible at $x_0$. Their weekly profit means are $(0.10,0.16,0.20)$ and variances are $(2.466,6.31296,9.864)$.
+Thus A100 offers a higher mean than A50 at the cost of greater variance.
+Four consecutive all-up weeks under A50 give $100\to105\to110\to115\to120$, an admissible path to High with positive probability.
+Utility and exits use wealth before projection; continuing wealth is rounded down to the grid, with no residual carried forward.
+An exit-time check under the known law gives mean lengths of 143.13 and 42.07 weeks for the smallest- and largest-feasible-investment policies, respectively.
+
+\sectiontitle{Task 1. Value iteration}
+Starting from $v_0=0$, I apply synchronous Bellman updates, keeping terminal continuation values at zero and including utility on the exiting trade.
+The stopping tolerance is $\eta=10^{-10}$; convergence takes 390 sweeps.
+
+\plotresult{outputs/task1/value_iteration.pdf}{\textbf{Figure 1.} $v_k(100)$ versus sweep $k$. Final value $12.3099359932$; greedy portfolio A50 (5 dollars per stock, total 50).}
+
+\sectiontitle{Task 2. Policy iteration}
+The initial policy selects A50 at every state. Policy evaluation solves $(I-\gamma P_\pi)v_\pi=r_\pi$, with a residual threshold of $10^{-12}$.
+Improvement retains the current action when its score is within $10^{-12}$ of the maximum; otherwise menu order resolves numerical ties.
+One improvement changes four states; the next improvement leaves the policy unchanged.
+
+\plotresult{outputs/task2/policy_iteration.pdf}{\textbf{Figure 2.} $v_{\pi_j}(100)$ versus policy round $j$. The two evaluated policies have values $12.2631666428$ and $12.3099359947$.}
+
+\begin{minipage}{\linewidth}
+\textbf{Table 1.} Portfolio choices at selected wealth levels.
+\begin{center}
+\input{outputs/task2/table1.tex}
+\end{center}
+\end{minipage}
+The benchmark is $v^*(100)\approx12.3099359947$.
+Across the grid, the maximum difference from Task 1 is $1.640\times10^{-9}<10^{-8}$, and all portfolio choices agree.
+The final optimal Bellman residual is $3.553\times10^{-15}$.
+
+\sectiontitle{Task 3. First-visit Monte Carlo control}
+Each run starts independently with $\hat q_0=0$ and greedy portfolio A50 at every state.
+Exact ties use the first portfolio in menu order; unvisited states retain their previous policy.
+After each complete episode, sample means are updated using the discounted return from the first visit of each state--action pair, then visited states are improved.
+Episodes are simulated to exit without truncation.
+
+Exploring starts (ES) is uniform over all 100 feasible state--action pairs; after the first trade it follows the current deterministic policy.
+The on-policy runs start at $x_0$, using fixed $\varepsilon=0.05$ or $0.20$ from the first action.
+Each run trains for 100,000 episodes, with checkpoints at $1000,5000,10000,50000,100000$.
+Training root seeds are 2026 (ES), 2027 ($\varepsilon=0.05$) and 2028 ($\varepsilon=0.20$); each spawns separate PCG64 streams for stock returns and actions.
+The longest observed training episode lasts 1964 weeks.
+
+\plotresult{outputs/task3/exploration_sensitivity.pdf}{\textbf{Figure 3.} Optimality gap $v^*(100)-v_{\pi_n}(100)$ versus training episodes $n$ (log scale). Frozen policies are evaluated under the known law: greedy after ES, with exploration retained for both $\varepsilon$-greedy runs. First/last checkpoint greedy portfolios at 100: ES, A50/A50; $\varepsilon=0.05$, A80/A50; $\varepsilon=0.20$, A50/A50.}
+
+Final gaps are $0.019786$, $0.113888$ and $0.221217$ for ES, $\varepsilon=0.05$ and $\varepsilon=0.20$, respectively.
+All are below their first-checkpoint gaps, but improvement need not be monotone: the $\varepsilon=0.05$ gap rises between 5000 and 10000 episodes as estimated action rankings change.
+ES has the same frozen policy at the last two checkpoints, without reaching the benchmark exactly.
+More exploration improves action coverage but continues to select non-greedy actions during evaluation.
+Here $\varepsilon=0.20$ has a larger final gap than $0.05$; a single seed per run does not establish a general ordering.
+
+\textbf{Table 2.} Exit outcomes from $x_0$ ($N=10000$ fresh episodes per final policy).
+\begin{center}
+\input{outputs/task3/table2.tex}
+\end{center}
+Testing uses new root seeds 3026 (ES) and 3027 ($\varepsilon=0.05$), with learning disabled.
+Both policies have greedy action A50 at 100; the $0.05$ policy also takes higher-variance A80 and A100 with probability $0.05/3$ each.
+It has more lower exits and a shorter mean duration here. Greedy policies differ elsewhere too, so exploration alone does not explain the contrast.
+
+\sectiontitle{Remark}
+None.
+\end{document}

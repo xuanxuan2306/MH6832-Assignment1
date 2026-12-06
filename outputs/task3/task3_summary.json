@@ -1,0 +1,250 @@
+{
+  "market_config": {
+    "parameter_status": "Scheme B confirmed by the user for Tasks 1-3.",
+    "market": {
+      "up_returns": 0.1,
+      "down_returns": -0.1,
+      "up_probabilities": [
+        0.42,
+        0.44,
+        0.46,
+        0.48,
+        0.5,
+        0.52,
+        0.54,
+        0.56,
+        0.58,
+        0.6
+      ]
+    },
+    "wealth": {
+      "L": 80,
+      "x0": 100,
+      "H": 120,
+      "step": 1
+    },
+    "portfolios": [
+      {
+        "name": "A50",
+        "amounts": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "name": "A80",
+        "amounts": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "A100",
+        "amounts": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    ],
+    "alpha": 0.01,
+    "gamma": 0.95,
+    "tolerance": 1e-10
+  },
+  "settings": {
+    "initial_portfolio": "A50",
+    "tie_rule": "first_menu_maximum",
+    "exploring_start_distribution": "uniform_feasible_pairs",
+    "training_episodes": 100000,
+    "checkpoints": [
+      1000,
+      5000,
+      10000,
+      50000,
+      100000
+    ],
+    "runs": [
+      {
+        "name": "ES",
+        "method": "exploring_starts",
+        "seed": 2026
+      },
+      {
+        "name": "epsilon_005",
+        "method": "epsilon_greedy",
+        "epsilon": 0.05,
+        "seed": 2027
+      },
+      {
+        "name": "epsilon_020",
+        "method": "epsilon_greedy",
+        "epsilon": 0.2,
+        "seed": 2028
+      }
+    ],
+    "test": {
+      "episodes": 10000,
+      "policies": [
+        {
+          "run": "ES",
+          "seed": 3026
+        },
+        {
+          "run": "epsilon_005",
+          "seed": 3027
+        }
+      ]
+    }
+  },
+  "task2_settings": {
+    "initial_portfolio": "A50",
+    "evaluation_tolerance": 1e-12,
+    "tie_tolerance": 1e-12,
+    "comparison_tolerance": 1e-08,
+    "table_wealth": [
+      80,
+      100,
+      119
+    ]
+  },
+  "benchmark_value_x0": 12.309935994662215,
+  "benchmark_bellman_residual": 3.552713678800501e-15,
+  "training_update": "Discounted return from the first visit of each state-action pair; incremental sample mean.",
+  "training_sampler": "Independent Bernoulli draw per stock/week, then deterministic trade lookup; no known-law Q updates.",
+  "rng": "PCG64 via numpy.default_rng; each root seed spawns stock and action streams using SeedSequence.",
+  "es_start_distribution": "Uniform over all 100 feasible state-action pairs.",
+  "epsilon_greedy_start": "x0, including an epsilon-greedy first action.",
+  "termination": "Every training and test episode runs to actual exit; no truncation.",
+  "checkpoint_evaluation": "Known-law evaluation of frozen policies; epsilon exploration retained.",
+  "table2_source": "Equal numbers of fresh sampled episodes; theoretical exit diagnostics are separate.",
+  "runs": [
+    {
+      "run": {
+        "name": "ES",
+        "method": "exploring_starts",
+        "seed": 2026
+      },
+      "label": "Greedy after exploring starts",
+      "epsilon": 0.0,
+      "first_checkpoint_greedy_x0": "A50",
+      "last_checkpoint_greedy_x0": "A50",
+      "final_value_x0": 12.29015014138491,
+      "final_optimality_gap": 0.01978585327730542,
+      "training_total_weeks": 12883293,
+      "max_training_episode_weeks": 1880,
+      "elapsed_seconds": 7.879977153002983,
+      "feasible_pairs": 100,
+      "visited_pairs": 100,
+      "minimum_first_visit_count": 937,
+      "maximum_first_visit_count": 62133
+    },
+    {
+      "run": {
+        "name": "epsilon_005",
+        "method": "epsilon_greedy",
+        "epsilon": 0.05,
+        "seed": 2027
+      },
+      "label": "Epsilon-greedy (epsilon=0.05)",
+      "epsilon": 0.05,
+      "first_checkpoint_greedy_x0": "A80",
+      "last_checkpoint_greedy_x0": "A50",
+      "final_value_x0": 12.196047955355096,
+      "final_optimality_gap": 0.11388803930711866,
+      "training_total_weeks": 17967273,
+      "max_training_episode_weeks": 1964,
+      "elapsed_seconds": 16.59910321800271,
+      "feasible_pairs": 100,
+      "visited_pairs": 100,
+      "minimum_first_visit_count": 1467,
+      "maximum_first_visit_count": 95611
+    },
+    {
+      "run": {
+        "name": "epsilon_020",
+        "method": "epsilon_greedy",
+        "epsilon": 0.2,
+        "seed": 2028
+      },
+      "label": "Epsilon-greedy (epsilon=0.2)",
+      "epsilon": 0.2,
+      "first_checkpoint_greedy_x0": "A50",
+      "last_checkpoint_greedy_x0": "A50",
+      "final_value_x0": 12.088719127443847,
+      "final_optimality_gap": 0.2212168672183683,
+      "training_total_weeks": 15021382,
+      "max_training_episode_weeks": 1317,
+      "elapsed_seconds": 16.48105881898664,
+      "feasible_pairs": 100,
+      "visited_pairs": 100,
+      "minimum_first_visit_count": 3517,
+      "maximum_first_visit_count": 97447
+    }
+  ],
+  "tests": [
+    {
+      "run": "ES",
+      "policy": "Greedy after exploring starts",
+      "epsilon": 0.0,
+      "seed": 3026,
+      "episodes": 10000,
+      "lower_exit_count": 1926,
+      "upper_exit_count": 8074,
+      "lower_exit_fraction": 0.1926,
+      "upper_exit_fraction": 0.8074,
+      "mean_exit_weeks": 182.6972,
+      "known_law_exit_diagnostic": {
+        "mean_exit_weeks": 183.2658964961823,
+        "lower_exit_probability": 0.18884669112439714,
+        "upper_exit_probability": 0.8111533088756356
+      }
+    },
+    {
+      "run": "epsilon_005",
+      "policy": "Epsilon-greedy (epsilon=0.05)",
+      "epsilon": 0.05,
+      "seed": 3027,
+      "episodes": 10000,
+      "lower_exit_count": 2858,
+      "upper_exit_count": 7142,
+      "lower_exit_fraction": 0.2858,
+      "upper_exit_fraction": 0.7142,
+      "mean_exit_weeks": 175.5544,
+      "known_law_exit_diagnostic": {
+        "mean_exit_weeks": 176.551111850097,
+        "lower_exit_probability": 0.2800058984142178,
+        "upper_exit_probability": 0.7199941015858177
+      }
+    }
+  ],
+  "figure3_caption": "Optimality gap from x0=100 at the declared training checkpoints. Values are computed under the known law for frozen policies: deterministic greedy after exploring starts, and actual epsilon-greedy policies with exploration retained. Greedy portfolio at x0 at first and last checkpoints: ES: A50 -> A50; epsilon_005: A80 -> A50; epsilon_020: A50 -> A50.",
+  "versions": {
+    "python": "3.10.22",
+    "python_executable": "/home/jinletian/anaconda3/envs/py310/bin/python",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.9"
+  }
+}

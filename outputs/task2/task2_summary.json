@@ -1,0 +1,148 @@
+{
+  "market_config": {
+    "parameter_status": "Scheme B confirmed by the user for Tasks 1-3.",
+    "market": {
+      "up_returns": 0.1,
+      "down_returns": -0.1,
+      "up_probabilities": [
+        0.42,
+        0.44,
+        0.46,
+        0.48,
+        0.5,
+        0.52,
+        0.54,
+        0.56,
+        0.58,
+        0.6
+      ]
+    },
+    "wealth": {
+      "L": 80,
+      "x0": 100,
+      "H": 120,
+      "step": 1
+    },
+    "portfolios": [
+      {
+        "name": "A50",
+        "amounts": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "name": "A80",
+        "amounts": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "A100",
+        "amounts": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    ],
+    "alpha": 0.01,
+    "gamma": 0.95,
+    "tolerance": 1e-10
+  },
+  "settings": {
+    "initial_portfolio": "A50",
+    "evaluation_tolerance": 1e-12,
+    "tie_tolerance": 1e-12,
+    "comparison_tolerance": 1e-08,
+    "table_wealth": [
+      80,
+      100,
+      119
+    ]
+  },
+  "evaluation_method": "numpy.linalg.solve: (I-gamma*P_pi)v = r_pi",
+  "tie_rule": "Keep current if within tie_tolerance of maximum; otherwise first tied menu action.",
+  "policy_evaluations": 2,
+  "successful_improvements": 1,
+  "policy_stable": true,
+  "initial_value_x0": 12.263166642820662,
+  "final_value_x0": 12.309935994662215,
+  "final_portfolio_x0": "A50",
+  "final_amounts_x0": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "max_policy_evaluation_residual": 3.552713678800501e-15,
+  "bellman_optimality_residual": 3.552713678800501e-15,
+  "sup_norm_value_error_bound": 7.105427357600996e-14,
+  "comparison_with_task1": {
+    "task1_sweeps": 390,
+    "task1_value_x0": 12.309935993192726,
+    "absolute_value_difference_x0": 1.4694894190370178e-09,
+    "max_absolute_value_difference": 1.6402061930875789e-09,
+    "max_difference_wealth": 94.0,
+    "comparison_tolerance": 1e-08,
+    "agreement_passed": true,
+    "task1_value_error_bound": 1.877609179246063e-09,
+    "differing_portfolios": []
+  },
+  "table1": [
+    {
+      "wealth": 80.0,
+      "initial_portfolio": "A50",
+      "after_first_improvement": "A80",
+      "final_portfolio": "A80"
+    },
+    {
+      "wealth": 100.0,
+      "initial_portfolio": "A50",
+      "after_first_improvement": "A50",
+      "final_portfolio": "A50"
+    },
+    {
+      "wealth": 119.0,
+      "initial_portfolio": "A50",
+      "after_first_improvement": "A100",
+      "final_portfolio": "A100"
+    }
+  ],
+  "versions": {
+    "python": "3.10.22",
+    "python_executable": "/home/jinletian/anaconda3/envs/py310/bin/python",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.9"
+  }
+}

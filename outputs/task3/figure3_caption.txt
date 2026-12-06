@@ -1,0 +1,1 @@
+Optimality gap from x0=100 at the declared training checkpoints. Values are computed under the known law for frozen policies: deterministic greedy after exploring starts, and actual epsilon-greedy policies with exploration retained. Greedy portfolio at x0 at first and last checkpoints: ES: A50 -> A50; epsilon_005: A80 -> A50; epsilon_020: A50 -> A50.

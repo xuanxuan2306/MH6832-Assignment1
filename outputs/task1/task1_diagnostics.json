@@ -1,0 +1,20 @@
+{
+  "smallest_feasible_budget": {
+    "mean_exit_weeks_x0": 143.13431647388109,
+    "lower_exit_probability_x0": 0.14705361493196104,
+    "upper_exit_probability_x0": 0.8529463850680692,
+    "discounted_value_x0": 12.263166642820662
+  },
+  "largest_feasible_budget": {
+    "mean_exit_weeks_x0": 42.06949825836434,
+    "lower_exit_probability_x0": 0.5201086108390776,
+    "upper_exit_probability_x0": 0.47989138916093105,
+    "discounted_value_x0": 9.639213405370596
+  },
+  "value_iteration_greedy": {
+    "mean_exit_weeks_x0": 162.64678810841522,
+    "lower_exit_probability_x0": 0.1574183062133965,
+    "upper_exit_probability_x0": 0.8425816937866334,
+    "discounted_value_x0": 12.309935994662215
+  }
+}
